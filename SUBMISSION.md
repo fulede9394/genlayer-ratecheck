@@ -23,5 +23,5 @@ Check 0 (USD/EUR 2026-11-20, 9100) resolves MATCH; check 1 (same date, 9500) res
 ## Links
 
 - Contract (StudioNet explorer): https://explorer-studio.genlayer.com/address/0xDF29371Fbd66976792946E2fe9d1198f302a0274
-- Demo: (Vercel link — fill in after deployment)
+- Demo: https://genlayer-ratecheck.vercel.app/
 - GitHub: https://github.com/fulede9394/genlayer-ratecheck

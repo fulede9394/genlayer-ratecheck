@@ -56,7 +56,7 @@ A failed fetch is never treated as a mismatch.
 - Contract: `0xDF29371Fbd66976792946E2fe9d1198f302a0274`
 - Deploy tx: `0xc9f960ee1d5602e6b17d6dbfe66f5cc81c0a3b384dbca2ed82455033d8c82521` (FINALIZED, 2026-12-07)
 - Explorer: https://explorer-studio.genlayer.com/address/0xDF29371Fbd66976792946E2fe9d1198f302a0274
-- Demo: (Vercel link — fill in after deployment)
+- Demo: https://genlayer-ratecheck.vercel.app/
 - Repository: https://github.com/fulede9394/genlayer-ratecheck
 
 ## Fee
