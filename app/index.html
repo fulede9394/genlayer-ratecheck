@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RateCheck — Was the Exchange Rate Really What Was Claimed?</title>
+<meta name="description" content="An exchange-rate verification service on GenLayer: pin a currency pair, a date and a rate, and validators check it against two independent free FX sources, compared in code.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div>
+        <div class="brand-name">RateCheck</div>
+        <div class="brand-sub">Exchange-rate verification on GenLayer</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="wallet-label" class="wallet-label">Not connected</span>
+      <button id="connect-btn" class="btn btn-primary">Connect wallet</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Was the rate really that, on that day?</h1>
+    <p class="hero-text">
+      A report or a settlement can quietly rest on a rate that is mistyped,
+      stale or from the wrong day. RateCheck makes the claim checkable: you
+      <strong>pin</strong> a currency pair, a past date and the claimed rate
+      on-chain, before anyone looks it up. GenLayer validators then fetch
+      the historical rate for that date from two independent free sources
+      and compare it in code. The verdict and the evidence are stored
+      on-chain, for anyone to re-check.
+    </p>
+    <div class="stats" id="stats">
+      <div class="stat"><div class="stat-value" id="stat-checks">–</div><div class="stat-label">Checks submitted</div></div>
+      <div class="stat"><div class="stat-value" id="stat-fees">–</div><div class="stat-label">Fees collected (GEN)</div></div>
+      <div class="stat"><div class="stat-value">0.1 GEN</div><div class="stat-label">Flat fee per check</div></div>
+      <div class="stat"><div class="stat-value mono" id="stat-contract">–</div><div class="stat-label">Contract (StudioNet)</div></div>
+    </div>
+    <div id="status-line" class="status-line" role="status"></div>
+  </section>
+
+  <section class="card">
+    <h2>Submit a check</h2>
+    <p class="muted">Pin the pair, the date and the rate exactly as claimed. The 0.1 GEN fee is attached automatically —
+      it is what the verification costs, whether the pin turns out right or wrong. Rates are pinned in basis
+      points: rate × 10,000, so 0.9100 is 9100 and 158.8754 is 1588754.</p>
+    <div class="row">
+      <label>From currency <input id="c-from" type="text" maxlength="3" placeholder="USD"></label>
+      <label>To currency <input id="c-to" type="text" maxlength="3" placeholder="EUR"></label>
+    </div>
+    <div class="row">
+      <label>Date <input id="c-date" type="date" max="2026-12-07"></label>
+      <label>Claimed rate (basis points) <input id="c-rate" type="number" min="1" step="1" placeholder="9100"></label>
+    </div>
+    <p class="hint" id="rate-hint">Type a decimal rate to convert it, e.g. 0.91 → 9100 bps.</p>
+    <button id="submit-btn" class="btn btn-primary btn-block">Submit check · 0.1 GEN</button>
+    <button id="prefill-btn" class="btn btn-ghost btn-block">Prefill the known-good example (USD/EUR, 2026-11-20, 9100)</button>
+    <p class="hint">Change the claimed rate to 9500 on the same pair and date and the same check comes back MISMATCH —
+      the sources agree with each other, the claim is wrong.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Checks</h2><button id="refresh-btn" class="btn btn-ghost">Refresh</button></div>
+    <div id="checks" class="cards"><p class="muted">Loading from the contract…</p></div>
+  </section>
+
+  <section class="card how">
+    <h2>How the verdict works</h2>
+    <ol>
+      <li><strong>Commit first.</strong> The pin is stored on-chain before any lookup, so it cannot be adjusted after the rates are seen. Future dates are rejected at submit time.</li>
+      <li><strong>MATCH</strong> — both sources returned a rate for the date, agree within 1%, and the agreed rate is within 1% of the claim.</li>
+      <li><strong>MISMATCH</strong> — the sources agree with each other, but the agreed rate is more than 1% away from the claim.</li>
+      <li><strong>INSUFFICIENT</strong> — a source returned no rate for the date (a weekend, an unknown currency, a date too recent), or the two sources disagree by more than 1%.</li>
+      <li>Sources: Frankfurter (ECB reference rates) and currency-api (date-pinned, via jsDelivr). The agreed rate is the mean of the two, in basis points — a failed fetch is never treated as a mismatch.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>RateCheck — an Intelligent Contract product on GenLayer StudioNet.</span>
+    <span><a id="github-link" href="#" target="_blank" rel="noopener">GitHub</a> · <a id="explorer-link" href="#" target="_blank" rel="noopener">Contract explorer</a></span>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
